@@ -1,26 +1,55 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-nero: #10110f;
+  --color-bosco: #26382d;
+  --color-salvia: #87917b;
+  --color-avorio: #f1ebdd;
+  --color-oro: #b89a62;
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+html { background: #10110f; }
+body { font-family: var(--font-sans); color: #f1ebdd; -webkit-font-smoothing: antialiased; }
+::selection { background: #b89a62; color: #10110f; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+.eyebrow {
+  display: flex; align-items: center; gap: 1rem;
+  font-size: 0.72rem; letter-spacing: 0.32em; text-transform: uppercase; color: #b89a62;
+}
+.eyebrow::before { content: ""; width: 2.5rem; height: 1px; background: currentColor; }
+
+/* Cursore personalizzato */
+.cursor-dot {
+  position: fixed; top: 0; left: 0; z-index: 200; width: 10px; height: 10px; margin: -5px 0 0 -5px;
+  border-radius: 9999px; background: #b89a62; pointer-events: none; opacity: 0;
+  transition: width .3s, height .3s, margin .3s, background .3s, opacity .3s;
+}
+html.custom-cursor .cursor-dot { opacity: 1; }
+.cursor-dot.is-hover {
+  width: 46px; height: 46px; margin: -23px 0 0 -23px;
+  background: rgba(184, 154, 98, .22); border: 1px solid #b89a62;
+}
+html.custom-cursor, html.custom-cursor a, html.custom-cursor button { cursor: none; }
+
+/* Indicatore di scroll */
+@keyframes scrollLine {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+.scroll-line { animation: scrollLine 2.2s cubic-bezier(.76, 0, .24, 1) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important; scroll-behavior: auto !important;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
